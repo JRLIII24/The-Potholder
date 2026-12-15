@@ -1,0 +1,15 @@
+# Original source files: large, and the iPhone photos carry GPS location data.
+# The site only uses the cleaned, web-sized copies in images/.
+images/images/
+
+# Web copies not used by the page (kept locally, not published)
+images/logo.png
+images/menu-cover.jpg
+images/neon-sign.jpg
+images/pinup-poster.jpg
+images/press-telegram.jpg
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,1415 @@
+{
+  "restaurant": "Potholder Cafe",
+  "source": "https://thepotholdercafe.com/potholder-menu",
+  "menuRevision": "2/25",
+  "locations": [
+    "Downtown Long Beach",
+    "Belmont Heights",
+    "Lakewood",
+    "Los Alamitos"
+  ],
+  "sections": [
+    {
+      "id": "weekday-breakfast-specials",
+      "name": "Weekday Breakfast Specials",
+      "note": null,
+      "items": [
+        {
+          "id": "weekday-breakfast-specials--machaca-mondays",
+          "name": "Machaca Mondays",
+          "description": "Scrambled eggs with marinated steak, tomatoes, red onions, cilantro & jalapeños. Topped with salsa & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "weekday-breakfast-specials--turkey-tuesdays",
+          "name": "Turkey Tuesdays",
+          "description": "Your choice of our Turkey Bennie, California Omelette or Turkey Burger.",
+          "options": [
+            "Turkey Bennie",
+            "California Omelette",
+            "Turkey Burger"
+          ],
+          "price": null
+        },
+        {
+          "id": "weekday-breakfast-specials--waffle-wednesdays",
+          "name": "Waffle Wednesdays",
+          "description": "An old-fashioned waffle served with 2 eggs any style & 2 pieces of bacon or 2 sausage.",
+          "options": [
+            "Bacon",
+            "Sausage"
+          ],
+          "price": null
+        },
+        {
+          "id": "weekday-breakfast-specials--three-for-thursday",
+          "name": "Three for Thursday",
+          "description": "Choose one of three combos, each with 3 eggs any style.",
+          "options": [
+            "A: 3 eggs, potatoes, toast & bacon or sausage",
+            "B: 3 eggs, 3 pieces of French toast & bacon or sausage",
+            "C: 3 eggs, 3 pancakes & bacon or sausage"
+          ],
+          "price": null
+        },
+        {
+          "id": "weekday-breakfast-specials--fruity-fridays",
+          "name": "Fruity Fridays",
+          "description": "Blueberry, strawberry or banana-nut French toast or pancakes.",
+          "options": [
+            "Blueberries",
+            "Strawberries",
+            "Banana-nut",
+            "French toast",
+            "Pancakes"
+          ],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "omelettes-and-scrambles",
+      "name": "Omelettes & Scrambles",
+      "note": "Most egg dishes are served with potatoes & your choice of toast, tortilla or biscuit. Sub out potatoes for fruit, cottage cheese or rice. Upgrade to Super Spuds or egg whites. Sub out toast for bagel & cream cheese, biscuit & gravy, pancake or French toast, waffle, cinnamon roll, or blueberry or banana-nut muffin.",
+      "items": [
+        {
+          "id": "omelettes-and-scrambles--build-your-own-omelette",
+          "name": "Build Your Own Omelette",
+          "description": "If you see it on the menu, we got it!",
+          "options": [
+            "1 item",
+            "2 items",
+            "3 items",
+            "4 items",
+            "Each additional item",
+            "Corned beef hash",
+            "Chili verde",
+            "Turkey",
+            "Turkey bacon",
+            "Turkey sausage"
+          ],
+          "price": null,
+          "needsReview": "Are the last five fillings (printed in red) an upcharge?"
+        },
+        {
+          "id": "omelettes-and-scrambles--denver",
+          "name": "Denver",
+          "description": "Cheese, ham, bell peppers & green onions.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--nacker-snacker",
+          "name": "Nacker Snacker",
+          "description": "Turkey bacon, spinach, tomatoes & avocado scramble.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--chunky-cluck",
+          "name": "Chunky Cluck",
+          "description": "Chunks of chicken, avocado, cheddar cheese & tomato.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--abc",
+          "name": "ABC",
+          "description": "Avocado, bacon & cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--jsm",
+          "name": "JSM",
+          "description": null,
+          "options": [],
+          "price": null,
+          "needsReview": "No description on the printed menu. What's in it?"
+        },
+        {
+          "id": "omelettes-and-scrambles--mercys-burrito-verde",
+          "name": "Mercy's Burrito Verde",
+          "description": "Chicken or pork with jack & cheddar cheese, eggs, potatoes, grilled onions & sour cream.",
+          "options": [
+            "Chicken",
+            "Pork"
+          ],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--mr-potato-head",
+          "name": "Mr. Potato Head",
+          "description": "Potato skins stuffed with eggs, chicken & bacon, topped with sour cream, avocado & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--chicken-fajitas",
+          "name": "Chicken Fajitas",
+          "description": "Chicken, grilled onions, bell peppers, mushrooms, tomatoes & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--popeyes-scramble",
+          "name": "Popeye's Scramble",
+          "description": "Jack cheese, sausage, spinach & mushrooms.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--sams-breakfast-bowl",
+          "name": "Sam's Breakfast Bowl",
+          "description": "Layered potatoes, beans, eggs, chorizo & cheese with sour cream, avocado & enchilada sauce.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--baja",
+          "name": "Baja",
+          "description": "Spicy ground beef, olives, jack cheese, sour cream, green onions & tomatoes.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--turbo",
+          "name": "Turbo",
+          "description": "Avocado, jack cheese, spicy Mexican meat sauce, sour cream & red onions.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--veggie",
+          "name": "Veggie",
+          "description": "Tomato, jack & cheddar cheese, olives, avocado, mushrooms, green onion & sour cream.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--el-matador",
+          "name": "El Matador",
+          "description": "Ortega chili, jack cheese, avocado, salsa & sour cream.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--the-aphrodite",
+          "name": "The Aphrodite",
+          "description": "Feta cheese, olives, chicken, tomato & spinach.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--irisher",
+          "name": "Irisher",
+          "description": "Potatoes, cheddar cheese & bacon.",
+          "options": [
+            "Mustard upon request"
+          ],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--rancher",
+          "name": "Rancher",
+          "description": "Corned beef hash, bacon & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--baked-potato-omelette",
+          "name": "Baked Potato Omelette",
+          "description": "Cubed potatoes, bacon & cheddar cheese, topped with sour cream & green onions.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--sailor",
+          "name": "Sailor",
+          "description": "Spinach, tomatoes, mushrooms & jack cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--mexican",
+          "name": "Mexican",
+          "description": "Chopped carne asada, Ortega chili & cheddar cheese, topped with spicy Mexican meat sauce.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--california",
+          "name": "California",
+          "description": "Fresh roasted turkey breast, tomato, avocado, jack & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--maui",
+          "name": "Maui",
+          "description": "Cream cheese, mushrooms, tomato, sour cream, olives, green onions, Worcestershire sauce, jack & cheddar cheese & a touch of garlic.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--hobo",
+          "name": "Hobo",
+          "description": "Ham, bacon, sausage, jack & cheddar cheese, bell pepper, green onions & sour cream.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--grand-prix",
+          "name": "Grand Prix",
+          "description": "Ham, bacon, sausage, jack & cheddar cheese, mushrooms, avocado, bell peppers, red & green onions & sour cream.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--salinas",
+          "name": "Salinas",
+          "description": "Artichoke hearts, mushrooms, tomatoes, jack & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--mondo-burrito",
+          "name": "Mondo Burrito",
+          "description": "Eggs, bacon, potatoes, beans & cheese wrapped in a flour tortilla, topped with enchilada sauce, avocado & sour cream.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--catalina-chile-verde",
+          "name": "Catalina Chile Verde",
+          "description": "Chicken or pork with jack cheese & sour cream.",
+          "options": [
+            "Chicken",
+            "Pork"
+          ],
+          "price": null
+        },
+        {
+          "id": "omelettes-and-scrambles--chilaquiles-aka-breakfast-nachos",
+          "name": "Chilaquiles (AKA Breakfast Nachos)",
+          "description": "Soy or regular chorizo scrambled with eggs, corn tortillas, jalapeños, avocado, sour cream, cheddar cheese & avocado salsa.",
+          "options": [
+            "Soy chorizo",
+            "Regular chorizo"
+          ],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "undecided",
+      "name": "Undecided",
+      "note": null,
+      "items": [
+        {
+          "id": "undecided--french-toast-kabobs",
+          "name": "French Toast Kabobs",
+          "description": "Skewered with country sausage, strawberries & bananas on a bed of scrambled eggs.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "undecided--frankie-special",
+          "name": "Frankie Special",
+          "description": "2 eggs, 2 cakes or French toast & 2 bacon or sausage.",
+          "options": [
+            "Add blueberries",
+            "Add strawberries",
+            "Add banana-nut",
+            "Flintstone",
+            "Sub 1 waffle",
+            "Sub gluten free cakes"
+          ],
+          "price": null,
+          "needsReview": "What is \"Flintstone\"? Customers won't know from the menu."
+        },
+        {
+          "id": "undecided--mac-daddy-frankie",
+          "name": "Mac Daddy Frankie",
+          "description": "One 18-inch pancake, 2 eggs & 2 bacon or sausage.",
+          "options": [
+            "Bacon",
+            "Sausage"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--the-couch",
+          "name": "The Couch",
+          "description": "2 eggs, 2 cakes or French toast, 2 bacon, 2 sausage & Super Spuds.",
+          "options": [
+            "Pancakes",
+            "French toast"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--tims-dug-out",
+          "name": "Tim's Dug Out",
+          "description": "1-egg ABC omelette with carne asada, Super Spuds & 1 stuffed French toast filled with peanut butter or cream cheese.",
+          "options": [
+            "Peanut butter",
+            "Cream cheese",
+            "Change to strawberry filling",
+            "Change to apple filling"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--chicken-and-waffles",
+          "name": "Chicken & Waffles",
+          "description": "Buttermilk chicken tenders atop a bacon waffle with green onions.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "undecided--super-spuds",
+          "name": "Super Spuds",
+          "description": "House-made potatoes with cheese, avocado, sour cream & mushrooms.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "undecided--waffle",
+          "name": "Waffle",
+          "description": null,
+          "options": [
+            "Add blueberries",
+            "Add strawberries",
+            "Add banana-nut",
+            "Add chocolate chips"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--pancakes",
+          "name": "Pancakes",
+          "description": null,
+          "options": [
+            "1 pancake",
+            "2 pancakes",
+            "3 pancakes",
+            "Add blueberries",
+            "Add strawberries",
+            "Add banana-nut",
+            "Add chocolate chips"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--french-toast",
+          "name": "French Toast",
+          "description": null,
+          "options": [
+            "1 piece",
+            "3 pieces",
+            "Add blueberries",
+            "Add strawberries",
+            "Add banana-nut",
+            "Flintstone"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--mias-stuffed-french-toast",
+          "name": "Mia's Stuffed French Toast",
+          "description": "Stuffed with your choice of cream cheese or peanut butter.",
+          "options": [
+            "Cream cheese",
+            "Peanut butter"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--flaky-french-toast",
+          "name": "Flaky French Toast",
+          "description": "Dipped in corn flakes with strawberry cream cheese filling, or apple cinnamon flakes with apple pie filling.",
+          "options": [
+            "Corn flakes with strawberry cream cheese",
+            "Apple cinnamon flakes with apple pie filling"
+          ],
+          "price": null
+        },
+        {
+          "id": "undecided--plain-oatmeal",
+          "name": "Plain Oatmeal",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "undecided--the-works-oatmeal",
+          "name": "The Works Oatmeal",
+          "description": "Granola, bananas, raisins, brown sugar, walnuts & butter.",
+          "options": [],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "mas-huevos",
+      "name": "Mas Huevos",
+      "note": null,
+      "items": [
+        {
+          "id": "mas-huevos--chorizo-scramble",
+          "name": "Chorizo Scramble",
+          "description": "Soy or regular chorizo with eggs.",
+          "options": [
+            "Soy chorizo",
+            "Regular chorizo"
+          ],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--huevos-rancheros",
+          "name": "Huevos Rancheros",
+          "description": "Corn tortilla topped with cheese, eggs over medium, salsa, avocado, tomato, olives, onions, jalapeños & sour cream.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--breakfast-tostada",
+          "name": "Breakfast Tostada",
+          "description": "Eggs scrambled on crispy corn tortillas, beans, cheese & machaca meat, double layered, then finished with Huevos Rancheros toppings.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--ole-eggs",
+          "name": "Ole' Eggs",
+          "description": "Scrambled with Swiss cheese, sour cream, green onions & jalapeños.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--barroom-eggs",
+          "name": "Barroom Eggs",
+          "description": "Scrambled with spicy ground beef, salsa, onions, tomatoes & cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--breakfast-burritos",
+          "name": "Breakfast Burritos",
+          "description": "Cheese, beans & scrambled eggs in tortillas topped with sour cream, salsa & avocado.",
+          "options": [
+            "Add carne asada",
+            "Add chicken",
+            "Add chorizo",
+            "Add garden patty on the side"
+          ],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--dee-dees-favorite",
+          "name": "Dee-Dee's Favorite",
+          "description": "Eggs scrambled with beans & cheese in tortillas.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--breakfast-enchiladas",
+          "name": "Breakfast Enchiladas",
+          "description": "Eggs & cheese in corn tortillas, sour cream, avocado & enchilada sauce.",
+          "options": [
+            "Add pork chile verde",
+            "Add chicken chile verde"
+          ],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--breakfast-quesadilla",
+          "name": "Breakfast Quesadilla",
+          "description": "Eggs & cheese inside, served with salsa, avocado, cheese, lettuce, tomato, green onions, olives, sour cream & avocado salsa.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--rickys-machaca",
+          "name": "Ricky's Machaca",
+          "description": "Eggs scrambled with marinated steak, tomatoes, onions, jalapeños & salsa.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--ham-or-turkey-bennie",
+          "name": "Ham or Turkey Bennie",
+          "description": "English muffin, poached eggs & cheese, covered with your choice of hollandaise sauce or gravy.",
+          "options": [
+            "Ham",
+            "Turkey",
+            "Hollandaise",
+            "Gravy"
+          ],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--eggs-florentine",
+          "name": "Eggs Florentine",
+          "description": "Grilled English muffin, poached eggs, spinach & cheese, covered with your choice of hollandaise sauce or gravy.",
+          "options": [
+            "Hollandaise",
+            "Gravy"
+          ],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--chopped-ham",
+          "name": "Chopped Ham",
+          "description": "Eggs scrambled with diced ham & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--j-r-s-flagship",
+          "name": "J.R.'s Flagship",
+          "description": "Poached eggs on top of corned beef hash, covered with country gravy.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--maritime-loco-moco",
+          "name": "Maritime Loco Moco",
+          "description": "2 over-medium eggs & hamburger patty on a bed of white rice, topped with brown gravy.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--cottage-scramble",
+          "name": "Cottage Scramble",
+          "description": "Mushrooms, tomatoes, cheese & onions scrambled with 3 eggs.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--country-fried-steak",
+          "name": "Country Fried Steak",
+          "description": "Beef steak topped with gravy, 2 eggs, potatoes & toast.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--the-d-fib",
+          "name": "The \"D-FIB\"",
+          "description": "Chicken fried steak wrapped in bacon & jalapeños on a biscuit, covered in country sausage gravy.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "mas-huevos--two-egg-breakfast",
+          "name": "Two Egg Breakfast",
+          "description": "Includes potatoes & toast.",
+          "options": [
+            "Add sausage link",
+            "Add turkey bacon",
+            "Add burger patty",
+            "Add garden patty",
+            "Add Polish sausage",
+            "Add country sausage",
+            "Add corned beef hash",
+            "Add top sirloin",
+            "Add ham steak",
+            "Add turkey sausage"
+          ],
+          "price": null,
+          "needsReview": "The menu just says \"Country\"; entered as country sausage. Correct?"
+        }
+      ]
+    },
+    {
+      "id": "the-healthy-side",
+      "name": "The Healthy Side",
+      "note": null,
+      "items": [
+        {
+          "id": "the-healthy-side--bowl-of-granola",
+          "name": "Bowl of Granola",
+          "description": "Served with 2% milk.",
+          "options": [
+            "Add bananas",
+            "Add strawberries",
+            "Add blueberries"
+          ],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--beths-luau",
+          "name": "Beth's Luau",
+          "description": "Grilled steak, egg whites, olives, mushrooms, tomatoes, garlic, sour cream, cream cheese & Worcestershire sauce.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--a-j-s-health-nut",
+          "name": "A.J.'s Health Nut",
+          "description": "Egg whites, spinach, feta, walnuts, dried cranberries & tomatoes.",
+          "options": [
+            "Add garden patty"
+          ],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--kevins-super-chicken",
+          "name": "Kevin's Super Chicken",
+          "description": "Egg whites, grilled chicken, mushrooms & spinach with white rice.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--t-byrd",
+          "name": "T-Byrd",
+          "description": "Turkey bacon & 2 poached eggs, served with cottage cheese & sliced tomatoes.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--lean-and-mean",
+          "name": "Lean & Mean",
+          "description": "Egg whites, bell peppers, mushrooms, tomatoes & rice.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--tree-hugger-sandwich",
+          "name": "Tree Hugger Sandwich",
+          "description": "Spinach, tomato, cucumber, onions & avocado.",
+          "options": [
+            "Add cheese"
+          ],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--flipper-lives",
+          "name": "Flipper Lives",
+          "description": "Tuna, lettuce & tomato toasted on your choice of bread.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "the-healthy-side--fruity-deluxe",
+          "name": "Fruity Deluxe",
+          "description": "All the fruits & berries we have.",
+          "options": [],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "sandwiches",
+      "name": "Sandwiches",
+      "note": "All sandwiches and burgers include either seasoned curly fries, thick cut fries, salad, breakfast potatoes, fruit, cottage cheese or sliced tomatoes. No half orders.",
+      "items": [
+        {
+          "id": "sandwiches--kylas-egg-sandwich",
+          "name": "Kyla's Egg Sandwich",
+          "description": "Mayo, cheese, lettuce & tomato.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "sandwiches--blt",
+          "name": "BLT",
+          "description": "Mayo, bacon, lettuce & tomato.",
+          "options": [
+            "Add avocado"
+          ],
+          "price": null
+        },
+        {
+          "id": "sandwiches--turkey",
+          "name": "Turkey",
+          "description": "Mayo, lettuce & tomato.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "sandwiches--healthy-tuna-or-turkey",
+          "name": "Healthy Tuna or Turkey",
+          "description": "Mayo, cheese, onions, avocado, lettuce & tomato.",
+          "options": [
+            "Tuna",
+            "Turkey"
+          ],
+          "price": null
+        },
+        {
+          "id": "sandwiches--grilled-ham-turkey-or-chicken-malibu",
+          "name": "Grilled Ham, Turkey or Chicken Malibu",
+          "description": "Ham, Swiss & tomato.",
+          "options": [
+            "Ham",
+            "Turkey",
+            "Chicken"
+          ],
+          "price": null,
+          "needsReview": "Is this one sandwich with a choice of meat, or does only the Chicken Malibu come with ham?"
+        },
+        {
+          "id": "sandwiches--french-dip",
+          "name": "French Dip",
+          "description": "Thinly sliced roast beef or turkey with au jus on a French roll.",
+          "options": [
+            "Roast beef",
+            "Turkey",
+            "Add cheese",
+            "Add Ortega chilis"
+          ],
+          "price": null
+        },
+        {
+          "id": "sandwiches--hot-pastrami-on-rye",
+          "name": "Hot Pastrami on Rye",
+          "description": "Pastrami, pickles & mustard.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "sandwiches--grilled-cheese",
+          "name": "Grilled Cheese",
+          "description": "Jack & cheddar cheese.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "sandwiches--the-bronx",
+          "name": "The Bronx",
+          "description": "Chilled roast beef, pastrami, ham, lettuce, tomato, red onions & mayo.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "sandwiches--club",
+          "name": "Club",
+          "description": "Triple decker with ham, bacon, turkey, lettuce, tomato & mayo.",
+          "options": [
+            "Sub chicken"
+          ],
+          "price": null
+        },
+        {
+          "id": "sandwiches--italian-sausage-and-peppers",
+          "name": "Italian Sausage & Peppers",
+          "description": "Grilled sausage, peppers & cheese on a French roll.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "sandwiches--jamess-polish",
+          "name": "James's Polish",
+          "description": "Polish sausage, tomato, mustard & pickles.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "sandwiches--patty-melt",
+          "name": "Patty Melt",
+          "description": "1/2 pound burger patty, Swiss cheese & grilled onions on griddled rye.",
+          "options": [
+            "Deluxe: add avocado & tomato"
+          ],
+          "price": null
+        },
+        {
+          "id": "sandwiches--tuna-melt",
+          "name": "Tuna Melt",
+          "description": "Tuna, jack & cheddar.",
+          "options": [
+            "Deluxe: add avocado & tomato"
+          ],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "note": "All include a half pound patty, mayo, 1,000 Island dressing, lettuce, tomato, pickle & onion, served on a brioche bun. Add avocado, or sub in a turkey or garden patty. All sandwiches and burgers include either seasoned curly fries, thick cut fries, salad, breakfast potatoes, fruit, cottage cheese or sliced tomatoes. No half orders.",
+      "items": [
+        {
+          "id": "burgers--cheeseburger",
+          "name": "Cheeseburger",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "burgers--mushrooms-and-swiss",
+          "name": "Mushrooms & Swiss",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "burgers--chicken-burger",
+          "name": "Chicken Burger",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "burgers--homemade-chili-and-cheese-burger",
+          "name": "Homemade Chili & Cheese Burger",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "burgers--hangover",
+          "name": "Hangover",
+          "description": "Cheddar cheese, avocado, bacon & fried egg.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "burgers--western-bacon-burger",
+          "name": "Western Bacon Burger",
+          "description": "Cheese, BBQ sauce & topped with onion rings.",
+          "options": [],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "specialties",
+      "name": "Specialties",
+      "note": null,
+      "items": [
+        {
+          "id": "specialties--buttermilk-chicken-tenders",
+          "name": "Buttermilk Chicken Tenders",
+          "description": "Served with ranch dressing & your choice of fries.",
+          "options": [
+            "Curly fries",
+            "Thick cut fries"
+          ],
+          "price": null
+        },
+        {
+          "id": "specialties--quesadilla",
+          "name": "Quesadilla",
+          "description": "Avocado, olives, jalapeños, sour cream & avo-salsa.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "specialties--tostada-grande",
+          "name": "Tostada Grande",
+          "description": "Spicy ground beef, cheese, tomatoes, lettuce, avocado, olives, jalapeños, sour cream & avo-salsa.",
+          "options": [],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "salads",
+      "name": "Salads",
+      "note": null,
+      "items": [
+        {
+          "id": "salads--side-salad",
+          "name": "Side Salad",
+          "description": "Lettuce, tomato, cheese & olives.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "salads--great-little-salad-with-bacon",
+          "name": "Great Little Salad with Bacon",
+          "description": null,
+          "options": [
+            "Add tuna"
+          ],
+          "price": null
+        },
+        {
+          "id": "salads--chicken-surprise",
+          "name": "Chicken Surprise",
+          "description": "Lettuce, tomato, avocado & cheese.",
+          "options": [],
+          "price": null,
+          "needsReview": "Printed ingredients don't mention chicken. Add it?"
+        },
+        {
+          "id": "salads--afternoon-delight",
+          "name": "Afternoon Delight",
+          "description": "Bacon, tuna, ham, turkey, eggs, avocado, cheese, bell pepper, mushrooms, onions, tomatoes & cucumber.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "salads--chefs-salad",
+          "name": "Chef's Salad",
+          "description": "Ham, turkey, egg, lettuce, tomato, cheese & olives.",
+          "options": [],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "side-dishes",
+      "name": "Side Dishes",
+      "note": null,
+      "items": [
+        {
+          "id": "side-dishes--2-eggs-any-style",
+          "name": "2 Eggs, Any Style",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--bacon-or-sausage",
+          "name": "Bacon or Sausage",
+          "description": null,
+          "options": [
+            "Bacon",
+            "Sausage"
+          ],
+          "price": null
+        },
+        {
+          "id": "side-dishes--turkey-bacon",
+          "name": "Turkey Bacon",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--turkey-sausage",
+          "name": "Turkey Sausage",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--country-sausage",
+          "name": "Country Sausage",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--beef-or-garden-patty",
+          "name": "Beef or Garden Patty",
+          "description": null,
+          "options": [
+            "Beef patty",
+            "Garden patty"
+          ],
+          "price": null
+        },
+        {
+          "id": "side-dishes--chicken-or-turkey-breast",
+          "name": "Chicken or Turkey Breast",
+          "description": null,
+          "options": [
+            "Chicken breast",
+            "Turkey breast"
+          ],
+          "price": null
+        },
+        {
+          "id": "side-dishes--ham-steak",
+          "name": "Ham Steak",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--scoop-of-tuna",
+          "name": "Scoop of Tuna",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--homemade-chili-bowl-with-cheese-and-onion",
+          "name": "Homemade Chili Bowl with Cheese & Onion",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--spinach-or-tomatoes",
+          "name": "Spinach or Tomatoes",
+          "description": null,
+          "options": [
+            "Spinach",
+            "Tomatoes"
+          ],
+          "price": null
+        },
+        {
+          "id": "side-dishes--salsa",
+          "name": "Salsa",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--avocado",
+          "name": "Avocado",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--cottage-cheese",
+          "name": "Cottage Cheese",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--toast-or-tortilla",
+          "name": "Toast or Tortilla",
+          "description": null,
+          "options": [
+            "Toast",
+            "Tortilla"
+          ],
+          "price": null
+        },
+        {
+          "id": "side-dishes--muffin-or-cinnamon-roll",
+          "name": "Muffin or Cinnamon Roll",
+          "description": null,
+          "options": [
+            "Muffin",
+            "Cinnamon roll"
+          ],
+          "price": null
+        },
+        {
+          "id": "side-dishes--biscuits-and-gravy",
+          "name": "Biscuits & Gravy",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "side-dishes--french-fries",
+          "name": "French Fries",
+          "description": null,
+          "options": [
+            "Curly",
+            "Thick cut",
+            "Add chili & cheese"
+          ],
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "vegan-vegetarian-and-gluten-free",
+      "name": "Vegan, Vegetarian & Gluten Free",
+      "note": null,
+      "items": [
+        {
+          "id": "vegan-vegetarian-and-gluten-free--veggie-spuds",
+          "name": "Veggie Spuds",
+          "description": "Our famous potatoes topped with sautéed spinach, mushrooms, red onions, green peppers, green onions, diced tomatoes & fresh avocado.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "vegan-vegetarian-and-gluten-free--tofu-scramble",
+          "name": "Tofu Scramble",
+          "description": "Firm tofu seasoned and scrambled with sautéed mushrooms, green onions and tomatoes. Served with bell peppers, potatoes and toast.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "vegan-vegetarian-and-gluten-free--veggie-burrito",
+          "name": "Veggie Burrito",
+          "description": "Flour tortillas stuffed with sautéed tofu, green peppers, mushrooms & tomatoes. Topped with avocado, red enchilada sauce & potatoes.",
+          "options": [
+            "Add garden patty on the side"
+          ],
+          "price": null
+        },
+        {
+          "id": "vegan-vegetarian-and-gluten-free--vegan-benedict",
+          "name": "Vegan Benedict",
+          "description": "Toasted English muffins covered with sautéed spinach, sliced tofu & vegan hollandaise. Served with potatoes.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "vegan-vegetarian-and-gluten-free--gluten-free-fruity-pancakes",
+          "name": "Gluten Free Fruity Pancakes",
+          "description": "Blueberries and bananas inside and fresh strawberries.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "vegan-vegetarian-and-gluten-free--gluten-free-pancake",
+          "name": "Gluten Free Pancake",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "vegan-vegetarian-and-gluten-free--gluten-free-waffle",
+          "name": "Gluten Free Waffle",
+          "description": "Topped with bananas, blueberries & strawberries.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "vegan-vegetarian-and-gluten-free--some-do-some-dont-scramble",
+          "name": "Some Do/Some Don't Scramble",
+          "description": null,
+          "options": [],
+          "price": null,
+          "needsReview": "No description on the printed menu. What's in it?"
+        }
+      ]
+    },
+    {
+      "id": "kids-corner",
+      "name": "Kids Corner",
+      "note": null,
+      "items": [
+        {
+          "id": "kids-corner--mickey-cake",
+          "name": "Mickey Cake",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "kids-corner--lil-frankie-special",
+          "name": "Lil Frankie Special",
+          "description": "1 egg, 1 cake & 1 bacon.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "kids-corner--cold-cereal",
+          "name": "Cold Cereal",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "kids-corner--fruit-bowl",
+          "name": "Fruit Bowl",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "kids-corner--quesadilla",
+          "name": "Quesadilla",
+          "description": null,
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "kids-corner--chicken-tenders",
+          "name": "Chicken Tenders",
+          "description": "Buttermilk tenders served with fries.",
+          "options": [],
+          "price": null
+        },
+        {
+          "id": "kids-corner--flintstone-french-toast",
+          "name": "Flintstone French Toast",
+          "description": null,
+          "options": [],
+          "price": null,
+          "needsReview": "Same question: what makes it \"Flintstone\"?"
+        }
+      ]
+    },
+    {
+      "id": "beverages",
+      "name": "Beverages",
+      "note": null,
+      "items": [
+        {
+          "id": "beverages--fix-me-ups--beer",
+          "name": "Beer",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fix Me Ups"
+        },
+        {
+          "id": "beverages--fix-me-ups--imported-beers",
+          "name": "Imported Beers",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fix Me Ups"
+        },
+        {
+          "id": "beverages--fix-me-ups--michelada",
+          "name": "Michelada",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fix Me Ups"
+        },
+        {
+          "id": "beverages--fix-me-ups--mega-mimosa",
+          "name": "Mega Mimosa",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fix Me Ups"
+        },
+        {
+          "id": "beverages--fix-me-ups--bloody-mary",
+          "name": "Bloody Mary",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fix Me Ups"
+        },
+        {
+          "id": "beverages--fix-me-ups--hibiscus",
+          "name": "Hibiscus",
+          "description": "Cranberry & champagne.",
+          "options": [],
+          "price": null,
+          "group": "Fix Me Ups"
+        },
+        {
+          "id": "beverages--fresh-squeezed--orange",
+          "name": "Orange",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fresh Squeezed"
+        },
+        {
+          "id": "beverages--fresh-squeezed--grapefruit",
+          "name": "Grapefruit",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fresh Squeezed"
+        },
+        {
+          "id": "beverages--fresh-squeezed--lemonade",
+          "name": "Lemonade",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Fresh Squeezed"
+        },
+        {
+          "id": "beverages--juices--apple",
+          "name": "Apple",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Juices"
+        },
+        {
+          "id": "beverages--juices--cranberry",
+          "name": "Cranberry",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Juices"
+        },
+        {
+          "id": "beverages--coffee-and-tea--regular-coffee",
+          "name": "Regular Coffee",
+          "description": "Free refills.",
+          "options": [],
+          "price": null,
+          "group": "Coffee & Tea"
+        },
+        {
+          "id": "beverages--coffee-and-tea--decaf-coffee",
+          "name": "Decaf Coffee",
+          "description": "Free refills.",
+          "options": [],
+          "price": null,
+          "group": "Coffee & Tea"
+        },
+        {
+          "id": "beverages--coffee-and-tea--arnold-palmer",
+          "name": "Arnold Palmer",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Coffee & Tea"
+        },
+        {
+          "id": "beverages--coffee-and-tea--herbal-tea",
+          "name": "Herbal Tea",
+          "description": "Free refills.",
+          "options": [],
+          "price": null,
+          "group": "Coffee & Tea"
+        },
+        {
+          "id": "beverages--coffee-and-tea--iced-tea",
+          "name": "Iced Tea",
+          "description": "Free refills.",
+          "options": [],
+          "price": null,
+          "group": "Coffee & Tea"
+        },
+        {
+          "id": "beverages--other-drinks--v-8",
+          "name": "V-8",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Other Drinks"
+        },
+        {
+          "id": "beverages--other-drinks--soda",
+          "name": "Soda",
+          "description": "Free refills.",
+          "options": [
+            "Coke",
+            "Diet Coke",
+            "Root Beer",
+            "Sprite",
+            "Dr. Pepper"
+          ],
+          "price": null,
+          "group": "Other Drinks"
+        },
+        {
+          "id": "beverages--other-drinks--milk",
+          "name": "Milk",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Other Drinks"
+        },
+        {
+          "id": "beverages--other-drinks--chocolate-milk",
+          "name": "Chocolate Milk",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Other Drinks"
+        },
+        {
+          "id": "beverages--other-drinks--hot-cocoa",
+          "name": "Hot Cocoa",
+          "description": null,
+          "options": [],
+          "price": null,
+          "group": "Other Drinks"
+        }
+      ]
+    }
+  ]
+}
