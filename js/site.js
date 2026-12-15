@@ -105,13 +105,13 @@
         el("span", { class: "eyebrow", text: "Address" }),
         el("address", {}, phText(L.address)),
         el("p", { class: "phone" }, telLink(L.phone)),
-        el("div", { class: "actions" },
+        el("div", { class: "actions hide-sm" },
           el("a", { class: "btn btn--ghost", href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery), target: "_blank", rel: "noopener", text: "Directions" }),
           el("button", { class: "btn", type: "button", "data-open-reserve": true, text: "Reserve a table" }))),
       el("div", {},
         el("span", { class: "eyebrow", text: "Hours" }),
         dl,
-        L.yelp ? el("div", { class: "reviews" },
+        L.yelp ? el("div", { class: "reviews hide-sm" },
           el("span", { class: "eyebrow", text: "Yelp" }),
           el("a", { class: "btn btn--ghost", href: L.yelp, target: "_blank", rel: "noopener",
             "aria-label": "Check out our Yelp page (opens in a new tab)" }, "Check out our Yelp page ", el("span", { "aria-hidden": "true", text: "↗" }))) : "")
@@ -147,7 +147,7 @@
       btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
     btn.addEventListener("click", () => setOpen(panel.hidden));
-    panel.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+    panel.addEventListener("click", e => { if (e.target.closest("a, button")) setOpen(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
     document.addEventListener("click", e => { if (!panel.hidden && !e.target.closest(".site-header")) setOpen(false); });
     matchMedia("(min-width:821px)").addEventListener("change", e => { if (e.matches) setOpen(false); });

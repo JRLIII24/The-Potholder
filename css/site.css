@@ -443,3 +443,12 @@ dialog.reserve[open]{animation:rise .28s ease-out}
   .menu-layout .menu-tabs{margin:0 calc(-1 * var(--gutter))}
   .side-label,.menu-info{display:none}
 }
+
+/* ---------- Phones & tablets: Reserve, Directions and Yelp live in the ☰ menu only ---------- */
+@media (max-width:820px){
+  .hide-sm{display:none !important}
+  .mm-reserve{grid-column:1 / -1;height:54px;border:1.5px solid var(--ink);border-radius:14px;background:var(--cream);color:var(--ink);
+    font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .mm-reserve:active{background:var(--ink);color:var(--cream)}
+}
+@media (max-width:600px){.hero-ctas{grid-template-columns:1fr}}
