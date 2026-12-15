@@ -447,47 +447,52 @@ dialog.reserve[open]{animation:rise .28s ease-out}
   .mm-reserve:active{background:var(--ink);color:var(--cream)}
 }
 
-/* ---------- Category pop-up (home page, phones) ---------- */
+/* ---------- Category pop-up (home page): full screen ---------- */
 html.sheet-open{overflow:hidden}
-.cat-sheet{padding:0;border:0;margin:auto auto 0;width:100%;max-width:640px;height:min(88dvh,820px);max-height:none;
-  border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -20px 60px -20px rgba(0,0,0,.5)}
-.cat-sheet[open]{display:flex;flex-direction:column;animation:sheet-up .28s cubic-bezier(.2,.9,.3,1)}
-.cat-sheet::backdrop{background:rgba(22,19,15,.55)}
-@keyframes sheet-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-@media (min-width:761px){
-  .cat-sheet{margin:auto;width:min(760px,92vw);max-width:none;height:min(86vh,860px);border-radius:22px}
-  .cat-sheet[open]{animation-name:sheet-in}
-  .cs-head{padding:30px 88px 20px 32px}
-  .cs-head::before{display:none}
-  .cs-head h2{font-size:42px}
-  .cs-close{top:26px;right:24px}
-  .cs-body{padding:4px 32px 28px}
-  .cat-sheet .cs-body .items-list{grid-template-columns:1fr 1fr;gap:0 36px}
-  .cs-foot{padding:14px 20px}
-  .cs-arrow:not(:disabled):hover{background:var(--ink);color:var(--cream)}
-}
-@keyframes sheet-in{from{transform:translateY(16px) scale(.98);opacity:0}to{transform:none;opacity:1}}
-.cs-head{position:relative;flex:none;padding:22px 72px 16px 22px;border-bottom:1px solid var(--ink)}
-.cs-head::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--shadow)}
-.cs-head .eyebrow{display:block;margin-bottom:8px}
-.cs-head h2{outline:none;margin:0;font:400 32px/1.05 var(--display);letter-spacing:-.02em;font-variation-settings:"SOFT" 80,"opsz" 96}
-.cs-all{display:inline-block;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
-.cs-close{position:absolute;top:18px;right:16px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);
-  background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.cs-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 22px 24px}
-.cs-body .ms-note{margin:16px 0 6px;font-size:16px}
+.cat-sheet{position:fixed;inset:0;padding:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+  border-radius:0;background:var(--bg);color:var(--ink)}
+.cat-sheet[open]{display:flex;flex-direction:column;animation:sheet-up .25s cubic-bezier(.2,.9,.3,1)}
+.cat-sheet::backdrop{background:var(--bg)}
+@keyframes sheet-up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+/* head, body and foot share the site's content width on big screens */
+.cs-head,.cs-body,.cs-foot{padding-left:max(var(--gutter),calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  padding-right:max(var(--gutter),calc((100% - var(--wrap)) / 2 + var(--gutter)))}
+
+.cs-head{flex:none;display:flex;align-items:center;gap:14px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px;
+  border-bottom:1px solid var(--ink);background:var(--bg)}
+.cs-titles{flex:1;min-width:0}
+.cs-head .eyebrow{display:block;margin-bottom:4px;font-size:10.5px}
+.cs-head h2{outline:none;margin:0;font:400 23px/1.1 var(--display);letter-spacing:-.015em;font-variation-settings:"SOFT" 80,"opsz" 96}
+.cs-all{flex:none;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.cs-close{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+  font-size:20px;line-height:1;cursor:pointer}
+.cs-close:hover{background:var(--ink);color:var(--cream)}
+
+.cs-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-top:4px;padding-bottom:24px}
+.cs-body .ms-note{margin:16px 0 6px;font-size:16px;max-width:75ch}
 .cs-body .items,.cs-body .items-list{grid-template-columns:1fr}
 .cs-body .items-list,.cs-body .ms-group{grid-column:1}
 .cs-body .ms-group{margin-top:20px}
-.cs-body .item{padding:16px 0}
-.cs-body .item h4{font-size:19.5px}
+.cs-body .item{padding:14px 0}
+.cs-body .item h4{font-size:19px}
 .cs-body .item p:not(.opts){font-size:15px}
-.cs-foot{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+
+.cs-foot{flex:none;display:flex;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));
   border-top:1px solid var(--ink);background:var(--bg)}
-.cs-arrow{display:flex;flex-direction:column;gap:6px;min-height:62px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:14px;
-  background:transparent;color:var(--ink);cursor:pointer;text-align:left}
-.cs-arrow span{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.cs-arrow b{font:400 16px/1.15 var(--display);letter-spacing:-.01em}
-#cs-next{text-align:right;align-items:flex-end;background:var(--ink);color:var(--cream)}
-.cs-arrow:disabled{opacity:.3;cursor:default}
-#cs-next:disabled{background:transparent;color:var(--ink)}
+.cs-arrow{display:inline-flex;align-items:center;gap:8px;max-width:49%;height:38px;padding:0 14px;border:1.5px solid var(--ink);
+  border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.cs-arrow b{font:400 15px/1 var(--display);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-arrow span{font-size:15px;line-height:1}
+#cs-next{margin-left:auto;background:var(--ink);color:var(--cream)}
+.cs-arrow:disabled{visibility:hidden}
+.cs-arrow:hover{background:var(--ink);color:var(--cream)}
+
+@media (min-width:761px){
+  .cs-head{padding-top:16px;padding-bottom:16px}
+  .cs-head h2{font-size:34px}
+  .cs-close{width:42px;height:42px}
+  .cat-sheet .cs-body .items-list{grid-template-columns:1fr 1fr;gap:0 40px}
+  .cs-foot{padding-top:12px;padding-bottom:12px}
+  .cs-arrow{height:42px;padding:0 18px}
+}
+@media (min-width:1200px){.cat-sheet .cs-body .items-list{grid-template-columns:repeat(3,1fr)}}

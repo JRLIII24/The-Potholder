@@ -211,15 +211,17 @@
 <!-- ============================ CATEGORY POP-UP (phones) ============================ -->
 <dialog class="cat-sheet" id="cat-sheet" aria-labelledby="cs-title">
   <div class="cs-head">
-    <span class="eyebrow" id="cs-pos"></span>
-    <h2 id="cs-title" tabindex="-1" autofocus></h2>
-    <a class="cs-all" id="cs-all" href="menu.html">See it on the full menu →</a>
+    <div class="cs-titles">
+      <span class="eyebrow" id="cs-pos"></span>
+      <h2 id="cs-title" tabindex="-1" autofocus></h2>
+    </div>
+    <a class="cs-all" id="cs-all" href="menu.html">Full menu →</a>
     <button class="cs-close" type="button" data-close-sheet aria-label="Close">×</button>
   </div>
   <div class="cs-body" id="cs-body"></div>
   <div class="cs-foot">
-    <button class="cs-arrow" id="cs-prev" type="button"><span>← Previous</span><b></b></button>
-    <button class="cs-arrow" id="cs-next" type="button"><span>Next →</span><b></b></button>
+    <button class="cs-arrow" id="cs-prev" type="button"><span aria-hidden="true">←</span><b></b></button>
+    <button class="cs-arrow" id="cs-next" type="button"><b></b><span aria-hidden="true">→</span></button>
   </div>
 </dialog>
 
