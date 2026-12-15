@@ -123,6 +123,18 @@
     if (isPh(L.phone)) $("#mm-call").remove(); else $("#mm-call").href = "tel:+1" + L.phone.replace(/\D/g, "");
     $("#mm-dir").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery);
     if (L.yelp) $("#mm-yelp").href = L.yelp; else $("#mm-yelp").remove();
+
+    // Menu page: hours and contact card beside the title.
+    const info = $("#menu-info");
+    if (info) {
+      const hl = el("dl", {});
+      L.hours.forEach(([d, h]) => hl.append(el("dt", { text: d }), el("dd", {}, phText(h))));
+      info.append(
+        el("span", { class: "eyebrow", text: "Hours" }), hl,
+        el("p", { class: "mi-line" }, telLink(L.phone)),
+        el("p", { class: "mi-line" }, el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery), target: "_blank", rel: "noopener" }, phText(L.address.replace(/\n/g, ", ")))),
+        el("button", { class: "btn", type: "button", "data-open-reserve": true, text: "Reserve a table" }));
+    }
   }
 
 
@@ -176,7 +188,8 @@
     tabs.replaceChildren();
 
     data.sections.forEach(sec => {
-      tabs.append(el("a", { class: "tab", href: "#" + sec.id, "data-target": sec.id, text: sec.name }));
+      tabs.append(el("a", { class: "tab", href: "#" + sec.id, "data-target": sec.id },
+        el("span", { class: "tab-name", text: sec.name }), el("span", { class: "tab-count", text: String(sec.items.length) })));
 
       const head = el("div", { class: "ms-head" },
         el("span", { class: "eyebrow", text: sec.items.length + (sec.items.length === 1 ? " item" : " items") }),
@@ -279,7 +292,8 @@
 
     function offset() {
       const cs = getComputedStyle(document.documentElement);
-      return parseFloat(cs.getPropertyValue("--header-h")) + parseFloat(cs.getPropertyValue("--tabs-h")) + 24;
+      // A category counts as current once its heading is near the top (sections have ~56px of top padding).
+      return parseFloat(cs.getPropertyValue("--header-h")) + parseFloat(cs.getPropertyValue("--tabs-h")) + 96;
     }
     function update() {
       if (phone.matches) return;            // phones: the open category is the current one

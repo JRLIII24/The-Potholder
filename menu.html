@@ -55,17 +55,22 @@
 <main id="top" class="menu-page">
   <section id="menu" aria-labelledby="menu-title">
     <div class="wrap page-head">
-      <a class="back" href="index.html">← Home</a>
-      <h1 id="menu-title">The <em>menu</em></h1>
-      <p>Breakfast and lunch favorites. Ask your server about today's specials.</p>
+      <div class="ph-text">
+        <a class="back" href="index.html">← Home</a>
+        <h1 id="menu-title">The <em>menu</em></h1>
+        <p>Breakfast and lunch favorites, served all day. Ask your server about today's specials.</p>
+      </div>
+      <aside class="menu-info" id="menu-info" aria-label="Hours and contact"></aside>
     </div>
 
-    <nav class="menu-tabs" aria-label="Menu sections">
-      <div class="wrap"><div class="tabs-scroll" id="menu-tabs"></div></div>
-    </nav>
-
-    <div class="wrap menu-body" id="menu-body">
-      <p class="menu-status">Loading the menu…</p>
+    <div class="wrap menu-layout">
+      <nav class="menu-tabs" aria-label="Menu sections">
+        <span class="side-label" aria-hidden="true">Categories</span>
+        <div class="tabs-scroll" id="menu-tabs"></div>
+      </nav>
+      <div class="menu-body" id="menu-body">
+        <p class="menu-status">Loading the menu…</p>
+      </div>
     </div>
   </section>
 </main>
