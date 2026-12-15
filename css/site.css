@@ -358,18 +358,27 @@ dialog.reserve[open]{animation:rise .28s ease-out}
 /* ------------------------------------------------------------------
    Menu preview (home page, phones) and the separate menu page
 ------------------------------------------------------------------- */
-.menu-teaser-wrap{display:none}
+.menu-home .menu-teaser-wrap{padding-bottom:clamp(64px,8vw,120px)}
+.menu-teaser{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:28px}
+.menu-teaser .menu-status{grid-column:1/-1}
+.mt-cat{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:128px;padding:20px;
+  border:1px solid var(--ink);border-radius:16px;text-decoration:none;color:var(--ink);background:rgba(251,247,240,.08);
+  transition:background .2s,color .2s,transform .2s}
+.mt-cat:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+.mt-cat:hover .mt-count{color:#BDB4A6}
+.mt-cat:active{background:var(--ink);color:var(--cream)}
+.mt-name{font:400 23px/1.12 var(--display);letter-spacing:-.015em}
+.mt-count{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--ink-3)}
+.mt-count::after{content:" items"}
+.menu-cta-row{display:flex;justify-content:center}
+.menu-cta{justify-content:center;padding:1.1em 2.2em}
 @media (max-width:760px){
-  .menu-home .menu-tabs,.menu-home #menu-body{display:none}
-  .menu-home .menu-teaser-wrap{display:block;padding-bottom:64px}
-  .menu-teaser{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
-  .mt-cat{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:84px;padding:14px;
-    border:1px solid var(--ink);border-radius:14px;text-decoration:none;color:var(--ink);background:rgba(251,247,240,.08)}
-  .mt-cat:active{background:var(--ink);color:var(--cream)}
-  .mt-name{font:400 18px/1.15 var(--display);letter-spacing:-.01em}
-  .mt-count{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--ink-3)}
-  .mt-count::after{content:" items"}
-  .menu-cta{display:flex;justify-content:center;width:100%;padding:1.15em 1em;font-size:13px}
+  .menu-home .menu-teaser-wrap{padding-bottom:64px}
+  .menu-teaser{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+  .mt-cat{min-height:84px;padding:14px;gap:10px;border-radius:14px}
+  .mt-cat:hover{transform:none}
+  .mt-name{font-size:18px}
+  .menu-cta{width:100%;padding:1.15em 1em;font-size:13px}
 }
 .menu-page .page-head{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(24px,4vw,48px)}
 .menu-page .page-head .back{display:inline-block;margin-bottom:20px;font:500 12px/1 var(--mono);letter-spacing:.12em;
@@ -445,7 +454,19 @@ html.sheet-open{overflow:hidden}
 .cat-sheet[open]{display:flex;flex-direction:column;animation:sheet-up .28s cubic-bezier(.2,.9,.3,1)}
 .cat-sheet::backdrop{background:rgba(22,19,15,.55)}
 @keyframes sheet-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-@media (min-width:761px){.cat-sheet{margin:auto;border-radius:22px}}
+@media (min-width:761px){
+  .cat-sheet{margin:auto;width:min(760px,92vw);max-width:none;height:min(86vh,860px);border-radius:22px}
+  .cat-sheet[open]{animation-name:sheet-in}
+  .cs-head{padding:30px 88px 20px 32px}
+  .cs-head::before{display:none}
+  .cs-head h2{font-size:42px}
+  .cs-close{top:26px;right:24px}
+  .cs-body{padding:4px 32px 28px}
+  .cat-sheet .cs-body .items-list{grid-template-columns:1fr 1fr;gap:0 36px}
+  .cs-foot{padding:14px 20px}
+  .cs-arrow:not(:disabled):hover{background:var(--ink);color:var(--cream)}
+}
+@keyframes sheet-in{from{transform:translateY(16px) scale(.98);opacity:0}to{transform:none;opacity:1}}
 .cs-head{position:relative;flex:none;padding:22px 72px 16px 22px;border-bottom:1px solid var(--ink)}
 .cs-head::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--shadow)}
 .cs-head .eyebrow{display:block;margin-bottom:8px}
@@ -460,7 +481,7 @@ html.sheet-open{overflow:hidden}
 .cs-body .ms-group{margin-top:20px}
 .cs-body .item{padding:16px 0}
 .cs-body .item h4{font-size:19.5px}
-.cs-body .item p{font-size:15px}
+.cs-body .item p:not(.opts){font-size:15px}
 .cs-foot{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
   border-top:1px solid var(--ink);background:var(--bg)}
 .cs-arrow{display:flex;flex-direction:column;gap:6px;min-height:62px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:14px;

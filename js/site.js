@@ -204,6 +204,8 @@
 
   function renderMenu(data) {
     menuData = data;
+    // Full menu (menu.html). The home page only has the category buttons below.
+    if (body && tabs) {
     body.replaceChildren();
     tabs.replaceChildren();
 
@@ -217,10 +219,10 @@
       body.append(el("section", { class: "menu-section", id: sec.id, "aria-label": sec.name }, head, renderItems(sec)));
     });
 
-    if (data.menuRevision) {
-      body.append(el("p", { class: "menu-foot", text: "Menu rev. " + data.menuRevision }));
-      $("#menu-rev").textContent = "Menu rev. " + data.menuRevision;
+    if (data.menuRevision) body.append(el("p", { class: "menu-foot", text: "Menu rev. " + data.menuRevision }));
+    setupScrollSpy(data.sections.map(s => s.id));
     }
+    if (data.menuRevision) $("#menu-rev").textContent = "Menu rev. " + data.menuRevision;
 
     // Home page (phones): category buttons. Each opens a pop-up of that category;
     // without the pop-up (or with JS off) the link still opens the menu page there.
@@ -228,11 +230,9 @@
       el("a", { class: "mt-cat", href: "menu.html#" + sec.id, "data-cat": i },
         el("span", { class: "mt-name", text: sec.name }),
         el("span", { class: "mt-count", text: String(sec.items.length) }))));
-
-    setupScrollSpy(data.sections.map(s => s.id));
   }
 
-  /* Category pop-up (home page, phones): one category at a time, with
+  /* Category pop-up (home page): one category at a time, with
      previous/next arrows (also swipe and ←/→ keys) to move through the list. */
   const sheet = $("#cat-sheet");
   if (sheet && teaser) {
@@ -333,7 +333,7 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(renderMenu)
     .catch(() => {
-      body.replaceChildren(el("p", { class: "menu-status" },
+      (body || teaser).replaceChildren(el("p", { class: "menu-status" },
         "The menu couldn't load. If you opened this file directly, run ",
         el("code", { text: "python3 -m http.server" }),
         " in this folder and visit ",
