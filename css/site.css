@@ -125,7 +125,6 @@ button{font:inherit;color:inherit}
 .hero h1 em{font-style:italic;color:var(--accent);font-weight:300}
 .hero h1 .small{display:block;font-size:.34em;letter-spacing:-.01em;font-style:italic;font-weight:300;color:var(--ink-2);margin-bottom:.35em}
 .hero-lede{max-width:34ch;margin:32px 0 36px;font:300 clamp(19px,1.8vw,23px)/1.45 var(--display);color:var(--ink-2)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero-meta{display:flex;gap:28px;margin-top:48px;padding-top:20px;border-top:1px solid var(--rule)}
 .hero-meta div{font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .hero-meta strong{display:block;font:500 15px/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
@@ -162,8 +161,6 @@ button{font:inherit;color:inherit}
   .hero h1{margin-top:18px;font-size:clamp(54px,18vw,84px);line-height:.9}
   .hero h1 .small{font-size:.36em;margin-bottom:.4em}
   .hero-lede{margin:22px 0 28px;font-size:19px}
-  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .hero-ctas .btn{justify-content:center;padding:1em .6em;font-size:12px;letter-spacing:.08em}
   .hero-meta{margin-top:32px;gap:16px;justify-content:space-between}
   .hero-meta strong{font-size:14px}
   /* photo collage: stripes sit right under the storefront instead of floating */
@@ -172,7 +169,6 @@ button{font:inherit;color:inherit}
   .hp-second .frame{border-width:6px}
 }
 @media (max-width:359px){
-  .hero-ctas{grid-template-columns:1fr}
   .hero-meta{flex-direction:column;gap:12px}
 }
 
@@ -451,4 +447,3 @@ dialog.reserve[open]{animation:rise .28s ease-out}
     font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
   .mm-reserve:active{background:var(--ink);color:var(--cream)}
 }
-@media (max-width:600px){.hero-ctas{grid-template-columns:1fr}}
