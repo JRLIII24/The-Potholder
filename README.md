@@ -1,6 +1,11 @@
 # The Potholder Cafe, Downtown Long Beach: demo site
 
-A single-page demo: `index.html` holds all the code and reads the menu from `menu.json`.
+A static demo site, no build step:
+
+- `index.html`: the home page (hero, story, menu, gallery, visit).
+- `menu.html`: the menu on its own page. On phones, every "Menu" link goes here, and the home page shows a short preview with category buttons instead of the full menu. Netlify also serves it at `/menu`.
+- `css/site.css` and `js/site.js`: styles and script shared by both pages.
+- `menu.json`: the menu data both pages read.
 
 ## Run it locally
 
@@ -15,7 +20,7 @@ python3 -m http.server 8000
 
 No build step. In Netlify choose **Add new site → Import an existing project**, pick this GitHub repo, leave the build command empty, and set the publish directory to `.`, which `netlify.toml` already sets.
 
-The demo is set to **noindex**, both in a `<meta name="robots">` tag in `index.html` and as an `X-Robots-Tag` header in `netlify.toml`, so search engines won't list it as the restaurant's site. Remove both when it goes live as the official site.
+The demo is set to **noindex**, both in a `<meta name="robots">` tag in `index.html` and `menu.html` and as an `X-Robots-Tag` header in `netlify.toml`, so search engines won't list it as the restaurant's site. Remove both when it goes live as the official site.
 
 ## Photos
 
@@ -33,13 +38,13 @@ The page uses web-sized copies in `images/`. Originals stay in `images/images/`.
 
 The four `food-*` photos are Unsplash stock (photographers credited in code comments; Unsplash does not require visible credit). Swap in real Potholder dishes when you have them.
 
-To change gallery photos, edit the `GALLERY` list near the top of the `<script>` in `index.html`. `size` picks the tile shape and `pos` picks which part of the photo stays in view.
+To change gallery photos, edit the `GALLERY` list near the top of `js/site.js`. `size` picks the tile shape and `pos` picks which part of the photo stays in view.
 
 When converting iPhone photos, strip their metadata first: it can include the GPS location where the photo was taken.
 
 ## Placeholder copy
 
-Anything that still needs real content shows a red dashed underline. To find it all, search `index.html` for `class="ph"` and for `[` inside the `LOCATION` and `GALLERY` objects:
+Anything that still needs real content shows a red dashed underline. To find it all, search `index.html` for `class="ph"`, and `js/site.js` for `[` inside the `LOCATION` and `GALLERY` objects:
 
 - Hero: welcome line, photo captions ("Since 1973" is from public reporting; owners to confirm)
 - Our Story: two paragraphs, pull quote, the owners' heritage passage
@@ -52,7 +57,7 @@ Rendered straight from `menu.json`: sections become the sticky tab bar, `note` s
 
 ## Reservations
 
-Bookings go through OpenTable or Yelp. Paste the booking link into `RESERVATIONS.url` near the top of the `<script>` in `index.html` and set `provider`. Every Reserve button then opens that link in a new tab.
+Bookings go through OpenTable or Yelp. Paste the booking link into `RESERVATIONS.url` near the top of `js/site.js` and set `provider`. Every Reserve button then opens that link in a new tab.
 
 Until a link is set, the buttons open a demo form that sends nothing.
 

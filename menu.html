@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8CA192">
+<!-- Demo: keep out of search results. Remove before launching as the official site. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Menu · The Potholder Cafe · Downtown Long Beach</title>
+<meta name="description" content="The full breakfast and lunch menu at The Potholder Cafe, Downtown Long Beach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="The Potholder Cafe, home">
+      <img src="images/logo-downtown.png" alt="The Potholder Downtown" width="800" height="336">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="link" href="index.html#story">Our Story</a>
+      <a class="link keep" href="menu.html" aria-current="page">Menu</a>
+      <a class="link" href="index.html#gallery">Gallery</a>
+      <a class="link" href="index.html#visit">Visit</a>
+      <button class="btn" type="button" data-open-reserve>Reserve</button>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+  <!-- Dropdown for phones and tablets (the inline links hide under 820px) -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="wrap">
+      <ul class="mm-links">
+        <li><a href="index.html#story"><span>01</span>Our Story</a></li>
+        <li><a href="menu.html"><span>02</span>Menu</a></li>
+        <li><a href="index.html#gallery"><span>03</span>Gallery</a></li>
+        <li><a href="index.html#visit"><span>04</span>Visit &amp; hours</a></li>
+      </ul>
+      <div class="mm-actions">
+        <a id="mm-call" href="index.html#visit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+        <a id="mm-dir" href="index.html#visit" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a>
+        <a id="mm-yelp" href="index.html#visit" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Yelp</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="menu-page">
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap page-head">
+      <a class="back" href="index.html">← Home</a>
+      <h1 id="menu-title">The <em>menu</em></h1>
+      <p>Breakfast and lunch favorites. Ask your server about today's specials.</p>
+    </div>
+
+    <nav class="menu-tabs" aria-label="Menu sections">
+      <div class="wrap"><div class="tabs-scroll" id="menu-tabs"></div></div>
+    </nav>
+
+    <div class="wrap menu-body" id="menu-body">
+      <p class="menu-status">Loading the menu…</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="stripes" aria-hidden="true" style="max-width:280px;margin-bottom:40px"><span></span><span></span><span></span><span></span></div>
+    <div class="foot-grid">
+      <div class="foot-mark"><img src="images/logo-downtown.png" alt="The Potholder Downtown" width="800" height="336" loading="lazy"></div>
+      <div>
+        <span class="eyebrow">Visit</span>
+        <p id="foot-addr" style="margin:0;font-size:15px;line-height:1.8"></p>
+      </div>
+      <div>
+        <span class="eyebrow">Explore</span>
+        <ul>
+          <li><a href="index.html#story">Our Story</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="index.html#visit">Hours &amp; directions</a></li>
+          <li><a id="foot-yelp" href="index.html#visit" target="_blank" rel="noopener">Check out our Yelp page ↗</a></li>
+          <li><a href="#" data-open-reserve>Reserve a table</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© <span id="year"></span> The Potholder Cafe · Downtown Long Beach, CA</span>
+      <span id="menu-rev"></span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================ RESERVATION ============================ -->
+<dialog class="reserve" id="reserve" aria-labelledby="reserve-title">
+  <form method="dialog" id="reserve-form" novalidate>
+    <div class="r-head">
+      <span class="eyebrow"><span class="num">RSVP</span>Downtown Long Beach</span>
+      <h2 id="reserve-title">Save us a <em>seat</em></h2>
+      <button class="r-close" type="button" data-close-reserve aria-label="Close">×</button>
+    </div>
+    <div class="r-body">
+      <div class="field">
+        <label for="r-date">Date</label>
+        <input id="r-date" name="date" type="date" required autofocus>
+      </div>
+      <div class="field">
+        <label for="r-time">Time</label>
+        <select id="r-time" name="time" required></select>
+      </div>
+      <div class="field">
+        <label for="r-party">Party size</label>
+        <select id="r-party" name="party" required></select>
+      </div>
+      <div class="field">
+        <label for="r-phone">Phone</label>
+        <input id="r-phone" name="phone" type="tel" autocomplete="tel" required>
+      </div>
+      <div class="field full">
+        <label for="r-name">Name</label>
+        <input id="r-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field full">
+        <label for="r-notes">Notes <span style="text-transform:none;letter-spacing:0;color:var(--ink-3)">(optional)</span></label>
+        <textarea id="r-notes" name="notes" placeholder="High chair, birthday, booth if you've got one…"></textarea>
+      </div>
+      <p class="r-note">Demo form. Nothing is sent anywhere.</p>
+      <div class="full"><button class="btn" type="submit" style="width:100%;justify-content:center">Request table</button></div>
+    </div>
+  </form>
+  <div class="r-done" id="reserve-done" hidden>
+    <span class="eyebrow"><span class="num">✓</span>Request received</span>
+    <h2 style="margin:10px 0 0;font:400 40px/1 var(--display);letter-spacing:-.02em">See you <em style="color:var(--accent);font-weight:300">soon</em></h2>
+    <p id="reserve-summary"></p>
+    <button class="btn" type="button" data-close-reserve>Done</button>
+  </div>
+</dialog>
+
+<script src="js/site.js"></script>
+</body>
+</html>
