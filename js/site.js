@@ -18,9 +18,9 @@
     address: "301 W Broadway\nLong Beach, CA 90802",
     phone: "(562) 432-6824",
     yelp: "https://www.yelp.com/biz/the-potholder-cafe-long-beach-4",   // Downtown listing (301 W Broadway)
-    hours: [["Mon–Fri", "8:00 AM – 1:00 PM"], ["Sat–Sun", "8:00 AM – 2:00 PM"]],
+    hours: [["Mon–Fri", "8:00 AM – 2:00 PM"], ["Sat–Sun", "8:00 AM – 3:00 PM"]],
     // Reservation time slots: opening time and closing time in minutes after midnight.
-    service: { weekday: [8 * 60, 13 * 60], weekend: [8 * 60, 14 * 60] },
+    service: { weekday: [8 * 60, 14 * 60], weekend: [8 * 60, 15 * 60] },
   };
 
   // size: feature | tall | half | third | quarter | wide | small (see .g-* in the CSS).
