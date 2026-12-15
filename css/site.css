@@ -374,10 +374,11 @@ dialog.reserve[open]{animation:rise .28s ease-out}
 .menu-cta{justify-content:center;padding:1.1em 2.2em}
 @media (max-width:760px){
   .menu-home .menu-teaser-wrap{padding-bottom:64px}
-  .menu-teaser{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
-  .mt-cat{min-height:84px;padding:14px;gap:10px;border-radius:14px}
+  .menu-teaser{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}
+  .mt-cat{min-height:0;padding:10px 12px;gap:6px;border-radius:10px;justify-content:flex-start}
   .mt-cat:hover{transform:none}
-  .mt-name{font-size:18px}
+  .mt-name{font-size:15.5px;line-height:1.15}
+  .mt-count{font-size:10px}
   .menu-cta{width:100%;padding:1.15em 1em;font-size:13px}
 }
 .menu-page .page-head{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(24px,4vw,48px)}
