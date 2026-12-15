@@ -136,6 +136,29 @@ button{font:inherit;color:inherit}
 .hero-photos .hp-second{grid-column:6/-1;grid-row:2;margin-top:-120px;position:relative;z-index:1}
 .hp-second .frame{aspect-ratio:4/5;border:8px solid var(--cream);box-shadow:0 18px 40px rgba(22,19,15,.25)}
 @media (max-width:520px){.hero-photos .hp-second{margin-top:-64px}}
+.nw{white-space:nowrap}
+
+/* ---------- Hero: phones ---------- */
+@media (max-width:600px){
+  .hero{padding:28px 0 64px}
+  .hero-grid{gap:44px}
+  .hero .eyebrow{font-size:11px;letter-spacing:.14em;line-height:1.7}
+  .hero h1{margin-top:18px;font-size:clamp(54px,18vw,84px);line-height:.9}
+  .hero h1 .small{font-size:.36em;margin-bottom:.4em}
+  .hero-lede{margin:22px 0 28px;font-size:19px}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-ctas .btn{justify-content:center;padding:1em .6em;font-size:12px;letter-spacing:.08em}
+  .hero-meta{margin-top:32px;gap:16px;justify-content:space-between}
+  .hero-meta strong{font-size:14px}
+  /* photo collage: stripes sit right under the storefront instead of floating */
+  .hp-left{justify-content:flex-start;padding:18px 14px 0 0}
+  .hero-photos .hp-second{margin-top:-84px}
+  .hp-second .frame{border-width:6px}
+}
+@media (max-width:359px){
+  .hero-ctas{grid-template-columns:1fr}
+  .hero-meta{flex-direction:column;gap:12px}
+}
 
 /* ------------------------------------------------------------------
    Section heads
@@ -316,7 +339,7 @@ dialog.reserve[open]{animation:rise .28s ease-out}
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><span class="num">LBC</span>Downtown Long Beach · Since 1973</span>
+        <span class="eyebrow"><span class="num">LBC</span><span class="nw">Downtown Long Beach</span> · <span class="nw">Since 1973</span></span>
         <h1 id="hero-title">
           <span class="small">Breakfast &amp; lunch at</span>
           The <em>Potholder</em>
