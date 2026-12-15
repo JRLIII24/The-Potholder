@@ -3,7 +3,8 @@
 A static demo site, no build step:
 
 - `index.html`: the home page (hero, story, menu, gallery, visit).
-- `menu.html`: the menu on its own page. On phones, every "Menu" link goes here, and the home page shows a short preview with category buttons instead of the full menu. Netlify also serves it at `/menu`.
+- `menu.html`: the full menu on its own page, one long scroll with category tabs (a sticky sidebar on desktop). Netlify also serves it at `/menu`.
+- On phones the home page shows category buttons instead of the full menu. Each opens a pop-up of that category, with previous/next arrows (or swipe) to move through the list.
 - `css/site.css` and `js/site.js`: styles and script shared by both pages.
 - `menu.json`: the menu data both pages read.
 

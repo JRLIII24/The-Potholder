@@ -168,6 +168,7 @@
   const body = $("#menu-body");
   const tabs = $("#menu-tabs");
   const teaser = $("#menu-teaser");
+  let menuData = null;
 
   function renderItem(item) {
     const h = el("h4", {}, el("span", { text: item.name }));
@@ -175,7 +176,7 @@
       const p = typeof item.price === "number" ? item.price.toFixed(2) : String(item.price);
       h.append(el("span", { class: "dots", "aria-hidden": "true" }), el("span", { class: "price", text: p }));
     }
-    const art = el("article", { class: "item", id: item.id }, h);
+    const art = el("article", { class: "item" }, h);
     if (item.description) art.append(el("p", { text: item.description }));
     if (Array.isArray(item.options) && item.options.length) {
       art.append(el("p", { class: "opts" }, el("b", { text: "Options" }), item.options.join(" · ")));
@@ -183,66 +184,110 @@
     return art;
   }
 
+  // A category's items in printed order, starting a new sub-list whenever "group" changes.
+  function renderItems(sec) {
+    const items = el("div", { class: "items" });
+    let currentGroup, list;
+    sec.items.forEach(it => {
+      const g = it.group || null;
+      if (!list || g !== currentGroup) {
+        currentGroup = g;
+        if (g) items.append(el("h4", { class: "ms-group", text: g }));
+        list = el("div", { class: "items-list" });
+        items.append(list);
+      }
+      list.append(renderItem(it));
+    });
+    return items;
+  }
+  const countText = n => n + (n === 1 ? " item" : " items");
+
   function renderMenu(data) {
+    menuData = data;
     body.replaceChildren();
     tabs.replaceChildren();
 
     data.sections.forEach(sec => {
       tabs.append(el("a", { class: "tab", href: "#" + sec.id, "data-target": sec.id },
         el("span", { class: "tab-name", text: sec.name }), el("span", { class: "tab-count", text: String(sec.items.length) })));
-
       const head = el("div", { class: "ms-head" },
-        el("span", { class: "eyebrow", text: sec.items.length + (sec.items.length === 1 ? " item" : " items") }),
+        el("span", { class: "eyebrow", text: countText(sec.items.length) }),
         el("h3", { text: sec.name }));
       if (sec.note) head.append(el("p", { class: "ms-note", text: sec.note }));
-
-      const items = el("div", { class: "items" });
-      // Keep items in printed order; start a new sub-list whenever "group" changes.
-      let currentGroup, list;
-      sec.items.forEach(it => {
-        const g = it.group || null;
-        if (!list || g !== currentGroup) {
-          currentGroup = g;
-          if (g) items.append(el("h4", { class: "ms-group", text: g }));
-          list = el("div", { class: "items-list" });
-          items.append(list);
-        }
-        list.append(renderItem(it));
-      });
-
-      const secEl = el("section", { class: "menu-section", id: sec.id, "aria-label": sec.name }, head, items);
-      body.append(secEl);
-    });
-    // Phones: a "Next: <category>" button at the end of each category.
-    const secEls = [...body.querySelectorAll(".menu-section")];
-    secEls.forEach((s, i) => {
-      const nx = secEls[i + 1];
-      if (!nx) return;
-      const b = el("button", { type: "button", class: "ms-next", "data-target": nx.id },
-        el("span", { text: "Next" }), el("b", { text: nx.getAttribute("aria-label") + " →" }));
-      s.append(b);
+      body.append(el("section", { class: "menu-section", id: sec.id, "aria-label": sec.name }, head, renderItems(sec)));
     });
 
-    const foot = [];
-    if (data.menuRevision) foot.push("Menu rev. " + data.menuRevision);
-    body.append(el("p", { class: "menu-foot", text: foot.join(" · ") }));
-    if (data.menuRevision) $("#menu-rev").textContent = "Menu rev. " + data.menuRevision;
+    if (data.menuRevision) {
+      body.append(el("p", { class: "menu-foot", text: "Menu rev. " + data.menuRevision }));
+      $("#menu-rev").textContent = "Menu rev. " + data.menuRevision;
+    }
 
-    // Home page (phones): category buttons that open the menu page there.
-    if (teaser) teaser.replaceChildren(...data.sections.map(sec =>
-      el("a", { class: "mt-cat", href: "menu.html#" + sec.id },
+    // Home page (phones): category buttons. Each opens a pop-up of that category;
+    // without the pop-up (or with JS off) the link still opens the menu page there.
+    if (teaser) teaser.replaceChildren(...data.sections.map((sec, i) =>
+      el("a", { class: "mt-cat", href: "menu.html#" + sec.id, "data-cat": i },
         el("span", { class: "mt-name", text: sec.name }),
         el("span", { class: "mt-count", text: String(sec.items.length) }))));
 
     setupScrollSpy(data.sections.map(s => s.id));
   }
 
+  /* Category pop-up (home page, phones): one category at a time, with
+     previous/next arrows (also swipe and ←/→ keys) to move through the list. */
+  const sheet = $("#cat-sheet");
+  if (sheet && teaser) {
+    const sBody = $("#cs-body"), prev = $("#cs-prev"), next = $("#cs-next");
+    let cur = 0;
+    function show(i) {
+      const secs = menuData.sections, sec = secs[i];
+      cur = i;
+      $("#cs-pos").textContent = `${String(i + 1).padStart(2, "0")} / ${secs.length} · ${countText(sec.items.length)}`;
+      $("#cs-title").textContent = sec.name;
+      $("#cs-all").href = "menu.html#" + sec.id;
+      sBody.replaceChildren(...(sec.note ? [el("p", { class: "ms-note", text: sec.note })] : []), renderItems(sec));
+      sBody.scrollTop = 0;
+      if (sheet.open) $("#cs-title").focus();   // screen readers announce the new category
+      const p = secs[i - 1], n = secs[i + 1];
+      prev.disabled = !p; next.disabled = !n;
+      prev.querySelector("b").textContent = p ? p.name : "";
+      next.querySelector("b").textContent = n ? n.name : "";
+      prev.setAttribute("aria-label", p ? "Previous: " + p.name : "No previous category");
+      next.setAttribute("aria-label", n ? "Next: " + n.name : "No next category");
+    }
+    const step = d => { const i = cur + d; if (menuData && i >= 0 && i < menuData.sections.length) show(i); };
+    teaser.addEventListener("click", e => {
+      const a = e.target.closest("[data-cat]");
+      if (!a || !menuData) return;
+      e.preventDefault();
+      show(+a.dataset.cat);
+      sheet.showModal();
+      document.documentElement.classList.add("sheet-open");
+    });
+    const unlock = () => document.documentElement.classList.remove("sheet-open");
+    sheet.addEventListener("close", unlock);      // Esc and other native closes
+    sheet.addEventListener("click", e => {
+      if (e.target === sheet || e.target.closest("[data-close-sheet]")) { sheet.close(); unlock(); }
+    });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    sheet.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+    let x0 = null, y0 = null;
+    sheet.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    sheet.addEventListener("touchend", e => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+      x0 = null;
+    });
+  }
+
   function setupScrollSpy(ids) {
     const secs = ids.map(id => document.getElementById(id));
     const tabEls = [...tabs.querySelectorAll(".tab")];
     let active = -1;
-    const phone = matchMedia("(max-width:760px)");
-    const menuRoot = document.getElementById("menu");
 
     function showTab(t) {
       if (!t) return;
@@ -250,53 +295,12 @@
       const left = tabs.scrollLeft + (tb.left - box.left) - (box.width - tb.width) / 2;   // centre it
       tabs.scrollLeft = Math.max(0, left);
     }
-    function setCurrent(idx, smooth) {
-      active = idx;
-      tabEls.forEach((t, i) => t.setAttribute("aria-current", i === idx ? "true" : "false"));
-      showTab(tabEls[idx], smooth);
-    }
-    // Phones: show one category at a time.
-    function openSection(idx, scroll) {
-      secs.forEach((s, i) => s.classList.toggle("is-open", i === idx));
-      setCurrent(idx, true);
-      if (scroll) {
-        const top = body.getBoundingClientRect().top + scrollY - offset() + 24;
-        scrollTo({ top, behavior: "auto" });
-      }
-    }
-    function applyMode() {
-      menuRoot.classList.toggle("menu-paged", phone.matches);
-      if (phone.matches) openSection(Math.max(active, 0), false);
-      else { secs.forEach(s => s.classList.remove("is-open")); update(); }
-    }
-    tabs.addEventListener("click", e => {
-      const t = e.target.closest(".tab");
-      if (!t || !phone.matches) return;
-      e.preventDefault();
-      openSection(tabEls.indexOf(t), true);
-    });
-    body.addEventListener("click", e => {
-      const b = e.target.closest(".ms-next");
-      if (!b) return;
-      openSection(ids.indexOf(b.dataset.target), true);
-    });
-    phone.addEventListener("change", applyMode);
-    // menu.html#burgers etc.: open (phones) or scroll to (desktop) that category.
-    function openHash() {
-      const idx = ids.indexOf(decodeURIComponent(location.hash.slice(1)));
-      if (idx < 0) return;
-      if (phone.matches) openSection(idx, true);
-      else secs[idx].scrollIntoView({ block: "start" });
-    }
-    addEventListener("hashchange", openHash);
-
     function offset() {
       const cs = getComputedStyle(document.documentElement);
-      // A category counts as current once its heading is near the top (sections have ~56px of top padding).
+      // A category counts as current once its heading is near the top (sections have top padding).
       return parseFloat(cs.getPropertyValue("--header-h")) + parseFloat(cs.getPropertyValue("--tabs-h")) + 96;
     }
     function update() {
-      if (phone.matches) return;            // phones: the open category is the current one
       const y = offset();
       let idx = -1;
       secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) idx = i; });
@@ -304,12 +308,25 @@
       const last = secs[secs.length - 1];
       if (last && last.getBoundingClientRect().bottom < y) idx = -1;
       if (idx === active) return;
-      setCurrent(idx, true);
+      active = idx;
+      tabEls.forEach((t, i) => t.setAttribute("aria-current", i === idx ? "true" : "false"));
+      showTab(tabEls[idx]);
     }
+    // menu.html#burgers etc.: the menu loads after the page, so scroll there once it's built.
+    function openHash() {
+      const s = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!s || !secs.includes(s)) return;
+      const cs = getComputedStyle(document.documentElement);
+      const top = s.getBoundingClientRect().top + scrollY
+        - parseFloat(cs.getPropertyValue("--header-h")) - parseFloat(cs.getPropertyValue("--tabs-h")) - 8;
+      scrollTo({ top, behavior: "instant" });
+    }
+    if (location.hash && document.fonts) document.fonts.ready.then(openHash);   // re-aim once fonts settle
+    addEventListener("hashchange", openHash);
     addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);
-    applyMode();
     openHash();
+    update();
   }
 
   fetch("menu.json", { cache: "no-cache" })
