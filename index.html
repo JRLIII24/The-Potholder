@@ -299,6 +299,8 @@ section{scroll-margin-top:var(--header-h)}
 .visit dt{font:500 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .visit dd{font-size:17px}
 .visit .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.visit .reviews{margin-top:32px}
+.visit .reviews .eyebrow{display:block;margin-bottom:12px}
 
 /* ------------------------------------------------------------------
    Footer
@@ -531,6 +533,7 @@ dialog.reserve[open]{animation:rise .28s ease-out}
           <li><a href="#menu">Menu</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#visit">Hours &amp; directions</a></li>
+          <li><a id="foot-yelp" href="#visit" target="_blank" rel="noopener">Reviews on Yelp ↗</a></li>
           <li><a href="#" data-open-reserve>Reserve a table</a></li>
         </ul>
       </div>
@@ -616,6 +619,7 @@ dialog.reserve[open]{animation:rise .28s ease-out}
     name: "Downtown Long Beach",
     address: "301 W Broadway\nLong Beach, CA 90802",
     phone: "(562) 432-6824",
+    yelp: "https://www.yelp.com/biz/the-potholder-cafe-long-beach-4",   // Downtown listing (301 W Broadway)
     hours: [["Mon–Fri", "8:00 AM – 1:00 PM"], ["Sat–Sun", "8:00 AM – 2:00 PM"]],
     // Reservation time slots: opening time and closing time in minutes after midnight.
     service: { weekday: [8 * 60, 13 * 60], weekend: [8 * 60, 14 * 60] },
@@ -708,8 +712,14 @@ dialog.reserve[open]{animation:rise .28s ease-out}
           el("button", { class: "btn", type: "button", "data-open-reserve": true, text: "Reserve a table" }))),
       el("div", {},
         el("span", { class: "eyebrow", text: "Hours" }),
-        dl)
+        dl,
+        L.yelp ? el("div", { class: "reviews" },
+          el("span", { class: "eyebrow", text: "Reviews" }),
+          el("a", { class: "btn btn--ghost", href: L.yelp, target: "_blank", rel: "noopener",
+            "aria-label": "Read our reviews on Yelp (opens in a new tab)" }, "Read us on Yelp ", el("span", { "aria-hidden": "true", text: "↗" }))) : "")
     );
+    if (L.yelp) $("#foot-yelp").href = L.yelp;
+    else $("#foot-yelp").parentElement.remove();
     $("#foot-addr").append(phText(L.address), el("br"), telLink(L.phone));
     if (!isPh(L.phone)) $("#ab-call").href = "tel:+1" + L.phone.replace(/\D/g, "");
     $("#ab-dir").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery);
