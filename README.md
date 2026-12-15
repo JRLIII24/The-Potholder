@@ -3,7 +3,7 @@
 A static demo site, no build step:
 
 - `index.html`: the home page (hero, story, menu, gallery, visit).
-- `menu.html`: the full menu on its own page, one long scroll with category tabs (a sticky sidebar on desktop). Netlify also serves it at `/menu`.
+- `menu.html`: the full menu on its own page, one long scroll with category tabs (a sticky sidebar on desktop). Also served at `/menu`.
 - The home page shows category buttons instead of the full menu (phones and desktop). Each opens a pop-up of that category, with previous/next arrows (or swipe, or the ←/→ keys) to move through the list.
 - `css/site.css` and `js/site.js`: styles and script shared by both pages.
 - `menu.json`: the menu data both pages read.
@@ -17,11 +17,13 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## Deploy (Netlify)
+## Deploy
 
-No build step. In Netlify choose **Add new site → Import an existing project**, pick this GitHub repo, leave the build command empty, and set the publish directory to `.`, which `netlify.toml` already sets.
+The demo is live on **GitHub Pages** at https://jrliii24.github.io/The-Potholder/ and redeploys on every push to `main` (usually within a minute; browsers may cache files for up to 10 minutes). No build step.
 
-The demo is set to **noindex**, both in a `<meta name="robots">` tag in `index.html` and `menu.html` and as an `X-Robots-Tag` header in `netlify.toml`, so search engines won't list it as the restaurant's site. Remove both when it goes live as the official site.
+`netlify.toml` is kept in case the site moves to Netlify: import the repo there and it needs no other settings.
+
+The demo is set to **noindex** with a `<meta name="robots">` tag in `index.html` and `menu.html` (plus an `X-Robots-Tag` header in `netlify.toml` when hosted on Netlify), so search engines won't list it as the restaurant's site. Remove these when it goes live as the official site.
 
 ## Photos
 
